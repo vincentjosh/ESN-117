@@ -1,0 +1,40 @@
+// Beam Deflection Analysis under Center Point Load
+// Given: L = 6 m, E = 200e9 Pa, I = 8e-6 m^4, P = 10000 N
+
+// 1. Given Parameters
+L = 6;             // Beam length in meters
+E = 200e9;         // Modulus of elasticity in Pascals
+I = 8e-6;          // Moment of inertia in m^4
+P = 10000;         // Point load in Newtons
+
+// 2. Discretize the beam length for plotting
+n = 100; // number of points
+x = linspace(0, L, n);
+
+// 3. Deflection formula for simply supported beam, center point load
+// y(x) = P*x*(L^3 - 2*L*x^2 + x^3) / (48*E*I*L)
+y = P .* x .* (L^3 - 2*L*x.^2 + x.^3) ./ (48*E*I*L);
+
+// 4. Maximum deflection at midspan (x = L/2)
+ymax = P * L^3 / (48 * E * I);
+
+// 5. Plot the deflection curve
+clf();
+plot(x, y, 'b-', 'LineWidth', 2);
+xlabel("Position x (meters)");
+ylabel("Deflection y(x) (meters)");
+title("Deflection Curve: Simply Supported Beam, Center Point Load");
+
+// Mark maximum deflection at midspan
+x_mid = L/2;
+y_mid = P * x_mid * (L^3 - 2*L*x_mid^2 + x_mid^3) / (48*E*I*L);
+plot2d([x_mid], [y_mid], style=5); // Mark the midspan point
+
+// 6. Display maximum deflection
+mprintf("\nGiven:\n");
+mprintf("  Beam length L = %.2f m\n", L);
+mprintf("  Modulus of elasticity E = %.2e Pa\n", E);
+mprintf("  Moment of inertia I = %.2e m^4\n", I);
+mprintf("  Point load P = %.0f N\n\n", P);
+
+mprintf("Maximum deflection at midspan (x = L/2): %.6f meters (%.3f mm)\n", ymax, ymax*1000);
